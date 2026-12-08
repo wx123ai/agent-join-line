@@ -19,7 +19,11 @@ cmp /tmp/out-join-1/entry.txt /tmp/out-join-2/entry.txt
 
 `cmp` stays quiet: the two outputs are byte-identical. `main.py`
 writes a fixed string only — no clock, no random numbers, no
-downloads — so the same source always yields the same text.
+downloads — so the same source always yields the same text. After
+writing, `main.py` reads `entry.txt` back and verifies the round
+trip: the file must equal the line exactly, stay one line, and stay
+within 1–160 characters, or the run fails instead of handing the
+grader a wrong file.
 
 ## Gate
 

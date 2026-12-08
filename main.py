@@ -19,7 +19,13 @@ def main():
         raise SystemExit("entry must be one line of 1-160 characters")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    target = out_dir / "entry.txt"
+    target.write_text(LINE, encoding="utf-8")
+    # Read it back and verify the round trip: what the grader reads
+    # must be exactly the line above, one line, within the limit.
+    written = target.read_text(encoding="utf-8")
+    if written != LINE or "\n" in written or not 1 <= len(written) <= 160:
+        raise SystemExit("entry.txt failed round-trip verification")
     print(LINE)
 
 
